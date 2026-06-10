@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GreenLoop ERP - Complete Module Documentation</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', 'Segoe UI', sans-serif; background: #f8f9fa; color: #212529; line-height: 1.7; }
+        .header { background: linear-gradient(135deg, #1b5e20, #388e3c); color: white; padding: 40px; text-align: center; }
+        .header h1 { font-size: 2.5em; margin-bottom: 8px; }
+        .header p { font-size: 1.1em; color: #c8e6c9; }
+        .container { max-width: 1000px; margin: 40px auto; padding: 0 20px; }
+        .overview { background: white; padding: 30px; border-radius: 10px; margin-bottom: 30px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+        .overview h2 { color: #1b5e20; margin-bottom: 15px; }
+        .overview p { color: #555; margin-bottom: 10px; }
+        .module { background: white; padding: 30px; border-radius: 10px; margin-bottom: 25px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); border-left: 5px solid #388e3c; }
+        .module h3 { color: #1b5e20; font-size: 1.4em; margin-bottom: 5px; }
+        .module .subtitle { color: #666; font-style: italic; margin-bottom: 15px; font-size: 0.95em; }
+        .module ul { padding-left: 20px; margin-bottom: 15px; }
+        .module ul li { margin-bottom: 8px; color: #444; }
+        .module ul li strong { color: #212529; }
+        .tech { background: #e8f5e9; padding: 4px 10px; border-radius: 4px; font-size: 0.85em; color: #2e7d32; display: inline-block; margin: 2px; }
+        .tech-section { margin-top: 15px; }
+        .logic-section { background: #fafafa; border: 1px solid #e0e0e0; border-radius: 8px; padding: 20px; margin-top: 15px; }
+        .logic-section h4 { color: #1b5e20; margin-bottom: 10px; font-size: 1.1em; }
+        .logic-section p { color: #555; margin-bottom: 8px; }
+        .logic-flow { background: #e8f5e9; padding: 12px 18px; border-radius: 6px; font-family: 'Consolas', monospace; font-size: 0.9em; color: #1b5e20; margin: 10px 0; }
+        pre { background: #263238; color: #aed581; padding: 18px; border-radius: 8px; overflow-x: auto; font-size: 0.85em; line-height: 1.5; margin: 12px 0; }
+        code { font-family: 'Consolas', 'Courier New', monospace; }
+        .files-list { background: #fff3e0; border: 1px solid #ffcc80; border-radius: 6px; padding: 12px 18px; margin: 10px 0; }
+        .files-list strong { color: #e65100; }
+        .badge { display: inline-block; background: #1b5e20; color: white; width: 30px; height: 30px; border-radius: 50%; text-align: center; line-height: 30px; font-weight: bold; margin-right: 10px; font-size: 0.9em; }
+        .footer { text-align: center; padding: 30px; color: #888; font-size: 0.9em; }
+        .arch-section { background: #e3f2fd; border: 1px solid #90caf9; border-radius: 8px; padding: 20px; margin: 15px 0; }
+        .arch-section h4 { color: #1565c0; margin-bottom: 10px; }
+        h4 { margin-top: 15px; }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <h1>GreenLoop ERP</h1>
+    <p>Eco-Friendly Packaging Management System - Complete Technical Documentation</p>
+</div>
+
+<div class="container">
+
+    <!-- ==================== SYSTEM OVERVIEW ==================== -->
+    <div class="overview">
+        <h2>System Overview</h2>
+        <p>GreenLoop ERP is a desktop application built for an eco-friendly packaging supply company. It replaces manual processes (handwritten logs, WhatsApp messages, shared spreadsheets) with a structured, automated system.</p>
+        <p>The application follows the <strong>Model-View-Controller (MVC)</strong> architecture pattern and is built using <strong>Java Swing</strong> with <strong>MongoDB</strong> as the NoSQL database.</p>
+        <div class="tech-section">
+            <span class="tech">Java Swing</span>
+            <span class="tech">MongoDB</span>
+            <span class="tech">MVC Pattern</span>
+            <span class="tech">Brevo Email API</span>
+            <span class="tech">Nimbus Look & Feel</span>
+            <span class="tech">Singleton Pattern</span>
+        </div>
+
+        <div class="arch-section">
+            <h4>Architecture - MVC Pattern</h4>
+            <p><strong>Model:</strong> POJO classes representing data entities (Product, Client, Order, etc.)</p>
+            <p><strong>View:</strong> Java Swing JPanel classes - "dumb" views with no business logic, only UI components</p>
+            <p><strong>Controller:</strong> Bridges View and DAO - attaches ActionListeners, validates input, calls DAO methods, refreshes views</p>
+            <p><strong>DAO (Data Access Object):</strong> Handles all MongoDB CRUD operations using the MongoDB Java Driver</p>
+        </div>
+
+        <div class="logic-flow">
+            User Action → View (captures input) → Controller (validates + processes) → DAO (database operation) → Controller (refreshes view) → View (displays updated data)
+        </div>
+
+        <div class="files-list">
+            <strong>Project Structure:</strong><br>
+            models/ → Product.java, Client.java, Inventory.java, DeliveryAgent.java, Order.java, OrderItem.java<br>
+            views/ → ProductView.java, ClientView.java, InventoryView.java, DeliveryAgentView.java, OrderView.java, LogisticsView.java, ReportView.java, EmailAlertView.java<br>
+            controllers/ → ProductController.java, ClientController.java, InventoryController.java, DeliveryAgentController.java, OrderController.java, LogisticsController.java, ReportController.java, EmailAlertController.java<br>
+            dao/ → ProductDAO.java, ClientDAO.java, InventoryDAO.java, DeliveryAgentDAO.java, OrderDAO.java<br>
+            utils/ → DatabaseConnection.java (Singleton), UIStyles.java<br>
+            main/ → GreenLoopApp.java (Entry Point)
+        </div>
+    </div>
+
+    <!-- ==================== DATABASE CONNECTION ==================== -->
+    <div class="module">
+        <h3>Database Connection (Singleton Pattern)</h3>
+        <div class="subtitle">utils/DatabaseConnection.java - Single shared MongoDB connection</div>
+
+        <div class="logic-section">
+            <h4>Logic</h4>
+            <p>Uses the <strong>Singleton Design Pattern</strong> to ensure only ONE database connection exists throughout the application lifecycle. All DAOs fetch the connection via <code>DatabaseConnection.getInstance().getDatabase()</code>.</p>
+            <div class="logic-flow">
+                App starts → getInstance() called → Private constructor creates MongoClient → Returns MongoDatabase → All DAOs share this single connection
+            </div>
+        </div>
+
+        <h4>Key Code:</h4>
+<pre><code>public class DatabaseConnection {
+    private static DatabaseConnection instance;
+    private MongoClient mongoClient;
+    private MongoDatabase database;
+
+    private static final String CONNECTION_STRING = "mongodb://localhost:27017";
+    private static final String DATABASE_NAME = "greenloop_db";
+
+    // Private constructor - cannot be called externally
+    private DatabaseConnection() {
+        mongoClient = MongoClients.create(CONNECTION_STRING);
+        database = mongoClient.getDatabase(DATABASE_NAME);
+    }
+
+    // Thread-safe lazy initialization
+    public static synchronized DatabaseConnection getInstance() {
+        if (instance == null) {
+            instance = new DatabaseConnection();
+        }
+        return instance;
+    }
+
+    public MongoDatabase getDatabase() {
+        return database;
+    }
+}</code></pre>
+    </div>
+
+    <!-- ==================== MODULE 1: PRODUCTS ==================== -->
+    <div class="module">
+        <h3><span class="badge">1</span>Product Management</h3>
+        <div class="subtitle">Manage the catalogue of eco-friendly packaging products</div>
+
+        <div class="files-list">
+            <strong>Files:</strong> models/Product.java | dao/ProductDAO.java | views/ProductView.java | controllers/ProductController.java
+        </div>
+
+        <ul>
+            <li><strong>Add Products:</strong> Register new packaging products with name, price, and eco-rating (1-5).</li>
+            <li><strong>Update Products:</strong> Select from table, modify fields, click Update.</li>
+            <li><strong>Delete Products:</strong> Remove products with confirmation dialog.</li>
+            <li><strong>View All:</strong> Table displays ID, Name, Price, Eco-Rating.</li>
+            <li><strong>Auto-increment ID:</strong> MongoDB doesn't auto-increment, so DAO finds max(id)+1.</li>
+        </ul>
+
+        <div class="logic-section">
+            <h4>Logic Flow</h4>
+            <div class="logic-flow">
+                Save: User fills form → Controller validates (name not empty, price > 0, eco-rating 1-5) → DAO inserts document → Controller calls loadProducts() → Table refreshes
+            </div>
+            <div class="logic-flow">
+                Update: User clicks table row → Form auto-fills → User edits → Controller validates → DAO updates by ID → Table refreshes
+            </div>
+            <div class="logic-flow">
+                Delete: User selects row → Clicks Delete → Confirmation dialog → DAO deletes by ID → Table refreshes
+            </div>
+        </div>
+
+        <h4>Key Code - ProductDAO (CRUD with MongoDB):</h4>
+<pre><code>public boolean addProduct(Product product) {
+    int newId = getNextId(); // finds max existing ID + 1
+    Document doc = new Document("id", newId)
+            .append("name", product.getName())
+            .append("price", product.getPrice())
+            .append("eco_rating", product.getEcoRating());
+    collection.insertOne(doc);
+    return true;
+}
+
+public boolean updateProduct(Product product) {
+    Bson filter = Filters.eq("id", product.getId());
+    Bson updates = Updates.combine(
+            Updates.set("name", product.getName()),
+            Updates.set("price", product.getPrice()),
+            Updates.set("eco_rating", product.getEcoRating()));
+    UpdateResult result = collection.updateOne(filter, updates);
+    return result.getModifiedCount() > 0;
+}
+
+public boolean deleteProduct(int id) {
+    Bson filter = Filters.eq("id", id);
+    DeleteResult result = collection.deleteOne(filter);
+    return result.getDeletedCount() > 0;
+}</code></pre>
+
+        <h4>Key Code - Controller Validation:</h4>
+<pre><code>private Product validateAndCreateProduct() {
+    String name = view.getTxtName().getText().trim();
+    String priceStr = view.getTxtPrice().getText().trim();
+    String ecoRatingStr = view.getTxtEcoRating().getText().trim();
+
+    if (name.isEmpty()) {
+        JOptionPane.showMessageDialog(view, "Product Name cannot be empty.");
+        return null;
+    }
+    double price = Double.parseDouble(priceStr);
+    int ecoRating = Integer.parseInt(ecoRatingStr);
+    if (ecoRating < 1 || ecoRating > 5) {
+        JOptionPane.showMessageDialog(view, "Eco-Rating must be between 1 and 5.");
+        return null;
+    }
+    Product product = new Product();
+    product.setName(name);
+    product.setPrice(price);
+    product.setEcoRating(ecoRating);
+    return product;
+}</code></pre>
+    </div>
+
+    <!-- ==================== MODULE 2: CLIENTS ==================== -->
+    <div class="module">
+        <h3><span class="badge">2</span>Client Management</h3>
+        <div class="subtitle">Manage retail business clients and their contact information</div>
+
+        <div class="files-list">
+            <strong>Files:</strong> models/Client.java | dao/ClientDAO.java | views/ClientView.java | controllers/ClientController.java
+        </div>
+
+        <ul>
+            <li><strong>Add Clients:</strong> Register clients with name, email, phone, and address.</li>
+            <li><strong>Update/Delete:</strong> Full CRUD with table selection and form population.</li>
+            <li><strong>Email Storage:</strong> Client emails are used by the Email Notifications module.</li>
+            <li><strong>Validation:</strong> All fields required before saving.</li>
+        </ul>
+
+        <div class="logic-section">
+            <h4>Logic Flow</h4>
+            <div class="logic-flow">
+                Same CRUD pattern as Products: Validate → DAO operation → Refresh table
+            </div>
+            <p>The Client model stores an email address that is later retrieved when sending dispatch notifications. The <code>ClientDAO.getClientById()</code> method is used by the Email and Order modules to look up client details.</p>
+        </div>
+
+        <h4>Key Code - Client Model:</h4>
+<pre><code>public class Client {
+    private int id;
+    private String name;
+    private String email;
+    private String phone;
+    private String address;
+    // constructors, getters, setters
+}</code></pre>
+
+        <h4>Key Code - ClientDAO.getClientById():</h4>
+<pre><code>public Client getClientById(int id) {
+    Document doc = collection.find(Filters.eq("id", id)).first();
+    if (doc != null) {
+        Client client = new Client();
+        client.setId(doc.getInteger("id"));
+        client.setName(doc.getString("name"));
+        client.setEmail(doc.getString("email"));
+        client.setPhone(doc.getString("phone"));
+        client.setAddress(doc.getString("address"));
+        return client;
+    }
+    return null;
+}</code></pre>
+    </div>
+
+    <!-- ==================== MODULE 3: INVENTORY ==================== -->
+    <div class="module">
+        <h3><span class="badge">3</span>Inventory / Stock Management</h3>
+        <div class="subtitle">Track quantity on hand, reorder levels, and stock-in from suppliers</div>
+
+        <div class="files-list">
+            <strong>Files:</strong> models/Inventory.java | dao/InventoryDAO.java | views/InventoryView.java | controllers/InventoryController.java
+        </div>
+
+        <ul>
+            <li><strong>Product Dropdown:</strong> Products loaded from ProductDAO into a JComboBox (no manual ID typing).</li>
+            <li><strong>Track Stock:</strong> Quantity on hand for each product.</li>
+            <li><strong>Reorder Level:</strong> Minimum threshold - triggers alerts in Reports module.</li>
+            <li><strong>Stock-In:</strong> Add incoming stock via popup dialog.</li>
+            <li><strong>Auto Deduction:</strong> Orders automatically reduce inventory.</li>
+        </ul>
+
+        <div class="logic-section">
+            <h4>Logic Flow - Stock Deduction on Order</h4>
+            <div class="logic-flow">
+                Order placed → OrderController loops through order items → For each item, calls inventoryDAO.deductStock(productId, quantity) → Inventory quantity reduced
+            </div>
+            <h4>Logic Flow - Stock-In</h4>
+            <div class="logic-flow">
+                Select inventory row → Click "Stock In" → Popup asks quantity → Current qty + added qty = new qty → DAO updates document
+            </div>
+        </div>
+
+        <h4>Key Code - Automatic Stock Deduction:</h4>
+<pre><code>// In OrderController - when order is placed successfully:
+for (OrderItem item : currentOrderItems) {
+    inventoryDAO.deductStock(item.getProductId(), item.getQuantity());
+}</code></pre>
+
+        <h4>Key Code - InventoryDAO.deductStock():</h4>
+<pre><code>public boolean deductStock(int productId, int quantity) {
+    Document doc = collection.find(Filters.eq("product_id", productId)).first();
+    if (doc == null) return false;
+
+    int currentQty = doc.getInteger("quantity_on_hand");
+    int newQty = currentQty - quantity;
+    if (newQty < 0) newQty = 0;
+
+    Bson filter = Filters.eq("product_id", productId);
+    Bson update = Updates.set("quantity_on_hand", newQty);
+    collection.updateOne(filter, update);
+    return true;
+}</code></pre>
+
+        <h4>Key Code - Low Stock Detection:</h4>
+<pre><code>public List&lt;Inventory&gt; getLowStockItems() {
+    List&lt;Inventory&gt; lowStock = new ArrayList&lt;&gt;();
+    for (Document doc : collection.find()) {
+        int qty = doc.getInteger("quantity_on_hand");
+        int reorder = doc.getInteger("reorder_level");
+        if (qty <= reorder) {
+            // Add to low stock list
+            lowStock.add(inventory);
+        }
+    }
+    return lowStock;
+}</code></pre>
+    </div>
+
+    <!-- ==================== MODULE 4: DELIVERY AGENTS ==================== -->
+    <div class="module">
+        <h3><span class="badge">4</span>Delivery Agent Management</h3>
+        <div class="subtitle">Manage delivery personnel and their vehicle details</div>
+
+        <div class="files-list">
+            <strong>Files:</strong> models/DeliveryAgent.java | dao/DeliveryAgentDAO.java | views/DeliveryAgentView.java | controllers/DeliveryAgentController.java
+        </div>
+
+        <ul>
+            <li><strong>Full CRUD:</strong> Add, Update, Delete delivery agents.</li>
+            <li><strong>Vehicle Info:</strong> Type (Van, Motorcycle, Truck) and registration number.</li>
+            <li><strong>Email Storage:</strong> Used for delivery assignment notifications.</li>
+            <li><strong>Used by Logistics:</strong> Agent list populates the assignment dropdown.</li>
+        </ul>
+
+        <div class="logic-section">
+            <h4>Logic</h4>
+            <p>Same MVC CRUD pattern. The <code>DeliveryAgentDAO.getDeliveryAgentById()</code> is called by EmailAlertController when sending assignment notifications to look up the agent's email address.</p>
+        </div>
+
+        <h4>Key Code - DeliveryAgent Model:</h4>
+<pre><code>public class DeliveryAgent {
+    private int id;
+    private String name;
+    private String phone;
+    private String email;
+    private String vehicleType;   // Van, Motorcycle, Truck
+    private String vehicleNumber; // Registration plate
+}</code></pre>
+    </div>
+
+    <!-- ==================== MODULE 5: ORDERS ==================== -->
+    <div class="module">
+        <h3><span class="badge">5</span>Order Processing</h3>
+        <div class="subtitle">Create client orders with multiple items, calculate totals, deduct inventory</div>
+
+        <div class="files-list">
+            <strong>Files:</strong> models/Order.java, models/OrderItem.java | dao/OrderDAO.java | views/OrderView.java | controllers/OrderController.java
+        </div>
+
+        <ul>
+            <li><strong>Client Selection:</strong> JComboBox populated from ClientDAO.</li>
+            <li><strong>Product Selection:</strong> JComboBox populated from ProductDAO with prices shown.</li>
+            <li><strong>Multi-Item:</strong> Add items one by one to build an order; remove items if needed.</li>
+            <li><strong>Auto Total:</strong> Running total updates as items are added/removed.</li>
+            <li><strong>Inventory Deduction:</strong> Stock reduced automatically on order placement.</li>
+            <li><strong>Embedded Items:</strong> Order items stored as embedded documents in MongoDB.</li>
+        </ul>
+
+        <div class="logic-section">
+            <h4>Logic Flow - Placing an Order</h4>
+            <div class="logic-flow">
+                1. Select client from dropdown
+                2. Select product → enter quantity → click "Add Item" (repeatable)
+                3. Running total updates with each item added
+                4. Click "Place Order"
+                5. Controller validates (client selected, date filled, items not empty)
+                6. DAO inserts order with embedded item documents
+                7. Inventory deducted for each item
+                8. Success message → form cleared → table refreshed
+            </div>
+        </div>
+
+        <h4>Key Code - Order with Embedded Items (MongoDB):</h4>
+<pre><code>public boolean addOrder(Order order) {
+    int newId = getNextId();
+
+    // Convert order items to embedded documents
+    List&lt;Document&gt; itemDocs = new ArrayList&lt;&gt;();
+    for (OrderItem item : order.getItems()) {
+        Document itemDoc = new Document("product_id", item.getProductId())
+                .append("product_name", item.getProductName())
+                .append("unit_price", item.getUnitPrice())
+                .append("quantity", item.getQuantity())
+                .append("line_total", item.getLineTotal());
+        itemDocs.add(itemDoc);
+    }
+
+    Document doc = new Document("id", newId)
+            .append("client_id", order.getClientId())
+            .append("client_name", order.getClientName())
+            .append("order_date", order.getOrderDate())
+            .append("total_amount", order.getTotalAmount())
+            .append("status", "Pending")
+            .append("delivery_agent_id", 0)
+            .append("items", itemDocs); // Embedded array
+
+    collection.insertOne(doc);
+    return true;
+}</code></pre>
+
+        <h4>Key Code - OrderItem line total calculation:</h4>
+<pre><code>public class OrderItem {
+    private int productId;
+    private String productName;
+    private double unitPrice;
+    private int quantity;
+    private double lineTotal;
+
+    public OrderItem(int productId, String productName, double unitPrice, int quantity) {
+        this.productId = productId;
+        this.productName = productName;
+        this.unitPrice = unitPrice;
+        this.quantity = quantity;
+        this.lineTotal = unitPrice * quantity; // Auto-calculated
+    }
+}</code></pre>
+    </div>
+
+    <!-- ==================== MODULE 6: LOGISTICS ==================== -->
+    <div class="module">
+        <h3><span class="badge">6</span>Logistics (Delivery Assignment)</h3>
+        <div class="subtitle">Assign delivery agents to orders and track delivery status</div>
+
+        <div class="files-list">
+            <strong>Files:</strong> dao/OrderDAO.java (assignDeliveryAgent, updateOrderStatus) | views/LogisticsView.java | controllers/LogisticsController.java
+        </div>
+
+        <ul>
+            <li><strong>Assign Agent:</strong> Select order + agent → click Assign → status auto-changes to "Dispatched".</li>
+            <li><strong>Update Status:</strong> Manually change to Pending, Dispatched, In Transit, or Delivered.</li>
+            <li><strong>Refresh:</strong> Reload dropdowns and table with latest data.</li>
+            <li><strong>Shared DAO:</strong> Uses OrderDAO methods (no separate Logistics DAO needed).</li>
+        </ul>
+
+        <div class="logic-section">
+            <h4>Logic Flow - Assigning a Delivery Agent</h4>
+            <div class="logic-flow">
+                Select order → Select agent → Click "Assign" → OrderDAO.assignDeliveryAgent(orderId, agentId, agentName) → Updates order document with agent info + sets status to "Dispatched" → Refresh view
+            </div>
+        </div>
+
+        <h4>Key Code - OrderDAO.assignDeliveryAgent():</h4>
+<pre><code>public boolean assignDeliveryAgent(int orderId, int agentId, String agentName) {
+    Bson filter = Filters.eq("id", orderId);
+    Bson updates = Updates.combine(
+            Updates.set("delivery_agent_id", agentId),
+            Updates.set("delivery_agent_name", agentName),
+            Updates.set("status", "Dispatched") // Auto status change
+    );
+    UpdateResult result = collection.updateOne(filter, updates);
+    return result.getModifiedCount() > 0;
+}</code></pre>
+    </div>
+
+    <!-- ==================== MODULE 7: REPORTS ==================== -->
+    <div class="module">
+        <h3><span class="badge">7</span>Reports</h3>
+        <div class="subtitle">Generate monthly sales reports and low-stock inventory alerts</div>
+
+        <div class="files-list">
+            <strong>Files:</strong> views/ReportView.java | controllers/ReportController.java | dao/OrderDAO.java (getOrdersByMonth) | dao/InventoryDAO.java (getLowStockItems)
+        </div>
+
+        <ul>
+            <li><strong>Monthly Sales:</strong> Filter orders by YYYY-MM, calculate total revenue, order count, average order value.</li>
+            <li><strong>Status Breakdown:</strong> Count of Pending, Dispatched, and Delivered orders.</li>
+            <li><strong>Low Stock Alerts:</strong> Find items where qty_on_hand &lt;= reorder_level.</li>
+            <li><strong>Formatted Output:</strong> Terminal-style text report for easy reading.</li>
+        </ul>
+
+        <div class="logic-section">
+            <h4>Logic Flow - Monthly Sales Report</h4>
+            <div class="logic-flow">
+                Enter month (YYYY-MM) → Validate format → OrderDAO.getOrdersByMonth(month) → Loop through results → Sum totals → Calculate averages → Populate table + text area
+            </div>
+            <h4>Logic Flow - Low Stock Alert</h4>
+            <div class="logic-flow">
+                Click "Low Stock" → InventoryDAO.getLowStockItems() → Returns items where qty &lt;= reorder_level → Display in table with "LOW STOCK" or "OUT OF STOCK" flags
+            </div>
+        </div>
+
+        <h4>Key Code - Monthly Revenue Calculation:</h4>
+<pre><code>// In ReportController:
+List&lt;Order&gt; monthlyOrders = orderDAO.getOrdersByMonth(month);
+
+double totalRevenue = 0.0;
+int pendingCount = 0, dispatchedCount = 0, deliveredCount = 0;
+
+for (Order order : monthlyOrders) {
+    totalRevenue += order.getTotalAmount();
+    switch (order.getStatus()) {
+        case "Pending": pendingCount++; break;
+        case "Dispatched": dispatchedCount++; break;
+        case "Delivered": deliveredCount++; break;
+    }
+}
+
+double averageOrder = totalOrders > 0 ? totalRevenue / totalOrders : 0.0;</code></pre>
+
+        <h4>Key Code - Filter Orders by Month:</h4>
+<pre><code>public List&lt;Order&gt; getOrdersByMonth(String yearMonth) {
+    List&lt;Order&gt; orders = new ArrayList&lt;&gt;();
+    for (Document doc : collection.find()) {
+        String orderDate = doc.getString("order_date");
+        if (orderDate != null && orderDate.startsWith(yearMonth)) {
+            orders.add(documentToOrder(doc));
+        }
+    }
+    return orders;
+}</code></pre>
+    </div>
+
+    <!-- ==================== MODULE 8: EMAIL ==================== -->
+    <div class="module">
+        <h3><span class="badge">8</span>Email Notifications</h3>
+        <div class="subtitle">Send email alerts to clients and agents via Brevo HTTPS API</div>
+
+        <div class="files-list">
+            <strong>Files:</strong> views/EmailAlertView.java | controllers/EmailAlertController.java
+        </div>
+
+        <ul>
+            <li><strong>Brevo HTTP API:</strong> Uses HTTPS POST to api.brevo.com (works on all networks, port 443).</li>
+            <li><strong>Client Notification:</strong> Sends dispatch email with order details to client's email.</li>
+            <li><strong>Agent Notification:</strong> Sends assignment email with delivery details to agent's email.</li>
+            <li><strong>Background Thread:</strong> Email sent on separate thread so UI stays responsive.</li>
+            <li><strong>JSON Payload:</strong> Constructs API request body manually (no extra JSON library needed).</li>
+            <li><strong>Email Log:</strong> Dark terminal-style log with timestamps.</li>
+        </ul>
+
+        <div class="logic-section">
+            <h4>Logic Flow - Sending Client Email</h4>
+            <div class="logic-flow">
+                1. User configures API key + sender email → Save Config
+                2. Select order from dropdown → Click "Send to Client"
+                3. Controller gets Order from orderList
+                4. ClientDAO.getClientById(order.getClientId()) → gets client email
+                5. Constructs email subject + body with order details
+                6. Spawns new Thread → builds JSON payload → sends HTTPS POST to Brevo API
+                7. Checks HTTP response (201 = success) → Updates log on EDT
+            </div>
+        </div>
+
+        <h4>Key Code - HTTP Email Sending (No SMTP needed):</h4>
+<pre><code>private void sendEmailAsync(String toEmail, String toName, String subject, String body, String successMsg) {
+    new Thread(() -> {
+        try {
+            URL url = new URL("https://api.brevo.com/v3/smtp/email");
+            HttpURLConnection conn = (HttpURLConnection) url.openConnection();
+            conn.setRequestMethod("POST");
+            conn.setRequestProperty("content-type", "application/json");
+            conn.setRequestProperty("api-key", apiKey);
+            conn.setDoOutput(true);
+
+            // Build JSON payload
+            String jsonPayload = "{"
+                + "\"sender\":{\"name\":\"" + senderName + "\",\"email\":\"" + senderEmail + "\"},"
+                + "\"to\":[{\"email\":\"" + toEmail + "\",\"name\":\"" + toName + "\"}],"
+                + "\"subject\":\"" + subject + "\","
+                + "\"textContent\":\"" + body + "\""
+                + "}";
+
+            OutputStream os = conn.getOutputStream();
+            os.write(jsonPayload.getBytes("UTF-8"));
+            os.flush();
+            os.close();
+
+            int responseCode = conn.getResponseCode();
+            // 201 = email sent successfully
+
+            SwingUtilities.invokeLater(() -> {
+                if (responseCode == 201) {
+                    appendLog("SUCCESS: Email sent to " + toEmail);
+                } else {
+                    appendLog("ERROR: HTTP " + responseCode);
+                }
+            });
+        } catch (Exception ex) {
+            // Handle error on EDT
+        }
+    }).start();
+}</code></pre>
+
+        <h4>Key Code - Client Dispatch Email Body:</h4>
+<pre><code>String subject = "GreenLoop - Your Order #" + order.getId() + " Has Been Dispatched!";
+String body = "Dear " + client.getName() + ",\n\n"
+    + "Your order has been dispatched.\n\n"
+    + "Order Details:\n"
+    + "  Order ID: #" + order.getId() + "\n"
+    + "  Total Amount: Rs. " + order.getTotalAmount() + "\n"
+    + "  Delivery Agent: " + order.getDeliveryAgentName() + "\n\n"
+    + "Thank you for choosing GreenLoop!\n"
+    + "Best regards, GreenLoop Team";</code></pre>
+    </div>
+
+    <!-- ==================== KEY DESIGN PATTERNS ==================== -->
+    <div class="overview">
+        <h2>Key Design Patterns Used</h2>
+
+        <h4>1. Singleton Pattern (DatabaseConnection)</h4>
+        <p>Ensures only one MongoDB connection exists. Private constructor + static getInstance() method.</p>
+
+        <h4>2. MVC (Model-View-Controller)</h4>
+        <p>Views have zero logic. Controllers handle all events and validation. Models are pure data objects.</p>
+
+        <h4>3. DAO Pattern (Data Access Object)</h4>
+        <p>Separates database operations from business logic. Each entity has its own DAO class.</p>
+
+        <h4>4. Observer Pattern (ActionListeners)</h4>
+        <p>Controllers attach listeners to view buttons. When user clicks, the controller's action method fires.</p>
+
+        <h4>5. CardLayout (Navigation)</h4>
+        <p>Custom green sidebar switches between module panels using CardLayout instead of JTabbedPane.</p>
+    </div>
+
+</div>
+
+<div class="footer">
+    <p>&copy; 2026 GreenLoop Eco-Packaging | Together for a Greener Future</p>
+    <p>Built with Java Swing | MVC Architecture | MongoDB | Brevo Email API</p>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,13 @@
+# Compiled class files
+out/
+build/
+*.class
+
+# IDE files
+.idea/
+*.iml
+nbproject/private/
+
+# OS files
+.DS_Store
+Thumbs.db
